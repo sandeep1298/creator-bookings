@@ -99,4 +99,4 @@ public/           icons and images exported from Figma
   - ARIA tabs with arrow keys.
   - A listbox with arrow keys and a single Tab stop for the time picker.
   - Live announcements for toasts and "link copied".
-  - Visible focus rings, 44px touch targets on touch screens, and reduced motion respected.
+  - Visible focus rings, 44px touch targets on touch screens, and reduced motion respected. 
