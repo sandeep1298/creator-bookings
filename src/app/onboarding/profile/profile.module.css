@@ -1,0 +1,197 @@
+/* 3f Card: padding 48/40 (inside the 1px stroke), gap 24, children centred. Font: Inter. */
+.card {
+  font-family: var(--font-inter);
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  padding: 48px 40px;
+}
+
+/* Inter 700 28, centred, Text/Primary */
+.title {
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 34px; /* Figma auto 33.89, box 34 */
+  text-align: center;
+  color: var(--text-primary);
+}
+
+/* Inter 400 14, Text/Secondary */
+.subtitle {
+  font-size: 14px;
+  line-height: 17px; /* Figma auto 16.94, box 17 */
+  text-align: center;
+  color: var(--text-secondary);
+}
+
+/* Avatar Upload 90×90 with "+" badge (22, #353241, radius 11) at 68,68 */
+.avatarButton {
+  position: relative;
+  flex: none;
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+}
+
+.plus {
+  position: absolute;
+  left: 68px;
+  top: 68px;
+  width: 22px;
+  height: 22px;
+  border-radius: 11px;
+  background: var(--neutral-800);
+  color: var(--neutral-0);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 22px;
+  text-align: center;
+}
+
+.avatarButton:hover .plus {
+  background: var(--neutral-900);
+}
+
+/* PRO-002: Frame 6 — avatar (84.71 photo at the frame's top-left) + "Replace Photo", gap 6 */
+.photoGroup {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.avatarFrame {
+  width: 90px;
+  height: 90px;
+}
+
+.avatarPhoto {
+  width: 84.71px;
+  height: 84.71px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+/* Inter 500 13, underline, Text/Secondary */
+.replace {
+  width: 90px;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 16px; /* Figma auto 15.73, box 16 */
+  text-decoration: underline;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+/* Upload Error Message: centred row, gap 6, Warning 16 + Inter 12 Text/Error */
+.photoError {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  min-height: 16px;
+  font-size: 12px;
+  line-height: 15px; /* Figma auto 14.52, box 15 */
+  color: var(--text-error);
+}
+
+/* "too large": text box fixed 331 wide, centred text */
+.photoErrorWide span {
+  width: 331px;
+  max-width: calc(100% - 22px);
+  text-align: center;
+}
+
+.photoErrorIcon {
+  flex: none;
+  color: var(--icon-primary);
+}
+
+/* Field Row — Name: gap 12; Field: label + Textfield, gap 6 */
+.nameRow {
+  display: flex;
+  gap: 12px;
+  width: 100%;
+}
+
+.field {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+}
+
+/* Inter 500 13, Text/Secondary */
+.label {
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 16px; /* Figma auto 15.73, box 16 */
+  color: var(--text-secondary);
+}
+
+/* Textfield text: Inter 400 16/24 */
+.input {
+  font-family: var(--font-inter);
+}
+
+/* Username taken: Warning 14 + Inter 12 #DB332E, gap 6 */
+.usernameError {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 15px;
+  font-size: 12px;
+  line-height: 15px;
+  color: var(--error-strong);
+}
+
+/* "Try:" row: gap 8; chips padding 4/10, #F2F2F5, pill, Inter 12 #17171C */
+.tryRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.tryLabel {
+  font-size: 12px;
+  line-height: 15px;
+  color: var(--try-label);
+}
+
+.chip {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--chip-bg);
+  font-size: 12px;
+  line-height: 15px;
+  color: var(--input-error-text);
+}
+
+.chip:hover {
+  background: var(--border-default);
+}
+
+/* creators.app/username: Inter 12, Text/Tertiary, centred */
+.url {
+  font-size: 12px;
+  line-height: 15px;
+  text-align: center;
+  color: var(--text-tertiary);
+}
+
+@media (max-width: 480px) {
+  .form {
+    padding: 48px 24px;
+  }
+}
+
+/* Hover — not designed in Figma (assumption, DESIGN.md §6); colours from tokens.css. */
+.replace:hover {
+  color: var(--hover-ink);
+}

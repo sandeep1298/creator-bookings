@@ -1,0 +1,198 @@
+@import "../styles/tokens.css";
+
+/* Reset browser defaults so Figma values apply exactly. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-geist);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+figure,
+blockquote,
+dl,
+dd {
+  margin: 0;
+  font: inherit;
+}
+
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+button,
+input,
+select,
+textarea {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  letter-spacing: inherit;
+  appearance: none;
+  -webkit-appearance: none;
+  border-radius: 0;
+}
+
+button {
+  cursor: pointer;
+  text-align: inherit;
+}
+
+button:disabled {
+  cursor: default;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+:focus-visible {
+  outline: 2px solid var(--action-primary);
+  outline-offset: 2px;
+}
+
+/* Dialogs and popovers receive focus programmatically (so screen readers announce them); the container itself
+   is not a control, so it gets no ring. Every control inside keeps the ring above. */
+[tabindex="-1"]:focus {
+  outline: none;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Touch screens: extend small controls to a 44px tap area without changing their look. */
+@media (pointer: coarse) {
+  .hit44 {
+    position: relative;
+  }
+  .hit44::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: max(100%, 44px);
+    height: max(100%, 44px);
+    transform: translate(-50%, -50%);
+  }
+}
+
+/*
+ * Baseline match for Geist 16px / 24px line height (measured, see DESIGN.md "Build rules").
+ * Figma rounds the fractional baseline; Chrome draws these glyphs 1px higher. A 0.5px offset
+ * moves the glyphs exactly 1px down, stays crisp, and does not change layout.
+ */
+.ink-down {
+  position: relative;
+  top: 0.5px;
+}
+
+/* ---------------------------------------------------------------------------------------------------------------
+   Motion — not designed in Figma (assumption, DESIGN.md §6). Only runs when the user has not asked for reduced
+   motion; the pixel checks also switch it off, so the static, designed look is what they compare.
+   --------------------------------------------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: no-preference) {
+  :where(a, button, summary, label, input, textarea, select, [role="tab"], [role="option"], [role="button"]),
+  :where(label) > :where(img, span) {
+    transition-property: background-color, border-color, color, box-shadow, opacity, filter, text-decoration-color;
+    transition-duration: var(--motion-fast);
+    transition-timing-function: ease;
+  }
+
+  [data-motion="scrim"] {
+    animation: motion-fade var(--motion-base) ease both;
+  }
+  [data-motion="modal"] {
+    animation: motion-pop var(--motion-slow) var(--ease-out) both;
+  }
+  [data-motion="panel"] {
+    animation: motion-slide-left var(--motion-slow) var(--ease-out) both;
+  }
+  [data-motion="popover"] {
+    transform-origin: top right;
+    animation: motion-drop var(--motion-base) var(--ease-out) both;
+  }
+  [data-motion="menu"] {
+    transform-origin: top left;
+    animation: motion-drop var(--motion-base) var(--ease-out) both;
+  }
+  [data-motion="toast"] {
+    animation: motion-rise var(--motion-slow) var(--ease-out) both;
+  }
+  [data-motion="notify"] {
+    animation: motion-slide-down var(--motion-slow) var(--ease-out) both;
+  }
+  [data-motion="card"] {
+    animation: motion-rise var(--motion-slow) var(--ease-out) both;
+  }
+  [data-motion="fade"] {
+    animation: motion-fade var(--motion-base) ease both;
+  }
+  [data-motion="pulse"] {
+    animation: motion-pulse 1.6s ease-in-out infinite;
+  }
+}
+
+/* `translate` / `scale` (not `transform`) so elements that position themselves with transform keep it. */
+@keyframes motion-fade {
+  from { opacity: 0; }
+}
+@keyframes motion-pop {
+  from { opacity: 0; scale: 0.97; translate: 0 6px; }
+}
+@keyframes motion-slide-left {
+  from { translate: 24px 0; opacity: 0; }
+}
+@keyframes motion-drop {
+  from { opacity: 0; scale: 0.98; translate: 0 -4px; }
+}
+@keyframes motion-rise {
+  from { opacity: 0; translate: 0 8px; }
+}
+@keyframes motion-slide-down {
+  from { opacity: 0; translate: 0 -12px; }
+}
+@keyframes motion-pulse {
+  50% { opacity: 0.45; }
+}

@@ -1,0 +1,196 @@
+/* L0 Landing Page — Lo-Fi (Dummy). Values from Figma 1:1604. Lo-fi greys: --lofi-* in tokens.css. */
+.page {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--neutral-0);
+  font-family: var(--font-inter);
+  font-weight: 400;
+}
+
+/* Nav: H auto layout, padding 16/24, space-between, centre aligned, 65 tall */
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 24px;
+  background: var(--lofi-nav-bg);
+}
+
+.logo {
+  flex: none;
+  width: 110px;
+  height: 24px;
+  background: var(--lofi-logo);
+}
+
+.links {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  background: var(--neutral-0);
+  font-size: 14px;
+  line-height: 17px; /* Figma auto 16.94, box 17 */
+  color: var(--lofi-link);
+}
+
+/* Figma hug-text widths (Chrome's Inter advances differ by ~1px; keep Figma's layout). */
+.links span {
+  white-space: nowrap;
+}
+.links span:nth-child(1) {
+  width: 37px;
+}
+.links span:nth-child(n + 2) {
+  width: 39px;
+}
+
+.actions {
+  flex: none;
+  width: 466.67px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.signIn {
+  flex: 1;
+  text-align: right;
+  font-size: 14px;
+  line-height: 17px; /* Figma auto 16.94, box 17 */
+  color: var(--lofi-ink);
+}
+
+.join {
+  flex: none;
+  width: 145px;
+  padding: 8px 16px;
+  border-radius: 4px;
+  background: var(--lofi-join-bg);
+  font-size: 14px;
+  line-height: 17px; /* Figma auto 16.94, box 17 */
+  color: var(--neutral-0);
+}
+
+/* Hero: V auto layout, padding 96/24, gap 20, centred, 1331 tall */
+.hero {
+  flex: 1;
+  min-height: 1331px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  padding: 96px 24px;
+  background: var(--lofi-hero-bg);
+}
+
+.eyebrow {
+  width: 210px; /* Figma hug width (build rule 2) */
+  white-space: nowrap;
+  font-size: 12px;
+  line-height: 15px; /* Figma auto 14.52, box 15 */
+  letter-spacing: 1.2px;
+  color: var(--lofi-eyebrow);
+}
+
+.headline {
+  width: 760px;
+  max-width: 100%;
+  font-size: 48px;
+  font-weight: 700;
+  line-height: 58.09px; /* Figma auto */
+  min-height: 116px;
+  text-align: center;
+  color: var(--lofi-headline);
+}
+
+.body {
+  width: 560px;
+  max-width: 100%;
+  font-size: 18px;
+  line-height: 21.78px; /* Figma auto */
+  min-height: 44px;
+  text-align: center;
+  color: var(--lofi-link);
+}
+
+.ctaRow {
+  display: flex;
+  gap: 12px;
+  background: var(--neutral-0);
+}
+
+/* Figma: H auto layout MIN/MIN, padding 12/24 (+1px stroke included in layout on the secondary). */
+.primary,
+.secondary {
+  display: flex;
+  align-items: flex-start;
+  width: 126px;
+  padding: 12px 24px;
+  border-radius: 4px;
+  white-space: nowrap; /* single-line Figma labels; real Chrome measures "Learn More" a fraction over the 76px hug width */
+  font-size: 14px;
+  line-height: 17px; /* Figma auto 16.94, box 17 */
+}
+
+.primary {
+  height: 41px;
+  background: var(--lofi-primary-bg);
+  color: var(--neutral-0);
+}
+
+.secondary {
+  height: 43px;
+  padding: 12px 24px;
+  border: 1px solid var(--lofi-secondary-border);
+  color: var(--lofi-primary-bg);
+}
+
+.imagePlaceholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1000px;
+  max-width: 100%;
+  aspect-ratio: 1000 / 460;
+  background: var(--lofi-image-bg);
+  font-size: 14px;
+  line-height: 17px; /* Figma auto 16.94, box 17 */
+  color: var(--lofi-eyebrow);
+}
+
+/* Between designed widths: let the fixed-width action group shrink, then wrap the nav. */
+@media (max-width: 1200px) {
+  .actions {
+    width: auto;
+  }
+}
+
+@media (max-width: 760px) {
+  .nav {
+    flex-wrap: wrap;
+  }
+  .actions {
+    margin-left: auto;
+  }
+  .links {
+    order: 3;
+    width: 100%;
+    flex-wrap: wrap;
+    gap: 8px 32px;
+  }
+}
+
+/* Hover — not designed in Figma (assumption, DESIGN.md §6); colours from tokens.css. */
+.signIn:hover {
+  text-decoration: underline;
+}
+.join:hover,
+.primary:hover {
+  filter: brightness(1.25);
+}
+.secondary:hover {
+  background: var(--hover-light);
+}

@@ -1,0 +1,247 @@
+.layer {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+}
+
+/* Scrim: #18171D 22% */
+.scrim {
+  position: absolute;
+  inset: 0;
+  background: rgba(24, 23, 29, 0.22);
+}
+
+/* Panel: 500 wide, full height, padding 28, gap 20, r 16 0 0 16, shadow -8 0 32 #000 16% */
+.panel {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 500px;
+  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 28px;
+  overflow-y: auto;
+  background: var(--neutral-0);
+  border-radius: 16px 0 0 16px;
+  box-shadow: -8px 0 32px 0 rgba(0, 0, 0, 0.16);
+}
+
+.panel:focus {
+  outline: none;
+}
+
+/* Head: avatar 52 + gap 14 + text + ✕ */
+.head {
+  display: flex;
+  gap: 14px;
+}
+
+.avatar {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 26px;
+  background: var(--sidebar-bg);
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 26px;
+  color: var(--text-primary);
+}
+
+.headText {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* Geist 600 19 #18171D */
+.name {
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 25px; /* Figma auto 24.7, box 25 */
+  color: var(--neutral-900);
+}
+
+.sub {
+  font-size: 13px;
+  line-height: 17px;
+  color: var(--text-secondary);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+/* Chip: padding 4/10, gap 6, #F5F6F9, pill; Geist 500 11 Text/Primary */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--sidebar-bg);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 14px;
+  color: var(--text-primary);
+}
+
+.amber {
+  background: var(--amber-bg);
+  color: var(--amber-text);
+}
+
+/* ✕: Geist 400 16, Text/Secondary */
+.close {
+  width: 14px; /* Figma text box (✕ comes from a fallback font) */
+  text-align: left;
+  white-space: nowrap;
+  align-self: flex-start;
+  font-size: 16px;
+  line-height: 21px; /* Figma auto 20.8 */
+  color: var(--text-secondary);
+}
+
+.close:hover {
+  color: var(--text-primary);
+}
+
+.divider {
+  flex: none;
+  height: 1px;
+  background: var(--border-default);
+}
+
+/* Details: rows gap 14; icon box 32 + gap 12 + text (gap 2) */
+.details {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.row {
+  display: flex;
+  gap: 12px;
+}
+
+.icBox {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: var(--sidebar-bg);
+}
+
+.rowText {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.label {
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--text-secondary);
+}
+
+.value {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 18px;
+  color: var(--neutral-900);
+}
+
+.note {
+  font-size: 12px;
+  line-height: 17px;
+  color: var(--neutral-500);
+}
+
+/* Message: padding 14/16, gap 6, #F5F6F9, r12 */
+.message {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: var(--sidebar-bg);
+}
+
+.messageLabel {
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 16px;
+  color: var(--text-secondary);
+}
+
+.messageText {
+  font-size: 14px;
+  line-height: 21px;
+  color: var(--text-primary);
+}
+
+.spacer {
+  flex: 1;
+}
+
+/* Footer: 1px top stroke, padding-top 16, right-aligned, gap 10 */
+.footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border-default);
+}
+
+/* Decline 89×42: padding 11/18 + 1px #D94848, white, r10; Geist 600 14 #D94848 */
+.decline {
+  padding: 11px 18px;
+  border: 1px solid var(--danger);
+  border-radius: 10px;
+  background: var(--neutral-0);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 18px;
+  color: var(--danger);
+}
+
+.decline:hover {
+  background: var(--danger-tint);
+}
+
+/* Accept 84×40: padding 11/18, #18171D, r10; Geist 600 14 white */
+.accept {
+  align-self: center;
+  padding: 11px 18px;
+  border-radius: 10px;
+  background: var(--neutral-900);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 18px;
+  color: var(--neutral-0);
+}
+
+.accept:hover {
+  background: var(--neutral-850);
+}
+
+@media (max-width: 560px) {
+  .panel {
+    border-radius: 0;
+    padding: 24px 16px;
+  }
+}

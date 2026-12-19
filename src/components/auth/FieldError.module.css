@@ -1,0 +1,20 @@
+.row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  min-height: 15px;
+}
+
+.icon {
+  flex: none;
+  color: var(--icon-primary);
+}
+
+.text {
+  font-family: var(--font-inter);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 15px; /* Figma auto 14.52, box 15 */
+  color: var(--error-strong);
+}

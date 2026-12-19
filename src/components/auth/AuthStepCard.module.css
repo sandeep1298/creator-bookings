@@ -1,0 +1,87 @@
+/* Auth Card: V auto layout, padding 48 (inside the 1px stroke), gap 24 */
+.card {
+  gap: 24px;
+  padding: 48px;
+}
+
+/* Back Row: 16×16 ArrowLeft, Icon/Secondary */
+.back {
+  align-self: flex-start;
+  display: flex;
+  width: 16px;
+  height: 16px;
+  color: var(--icon-secondary);
+}
+
+/* Email Chip: 56 tall, padding 0/16, space-between, Surface/Base, radius 8 */
+.chip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  height: 56px;
+  padding: 0 16px;
+  background: var(--surface-base);
+  border-radius: var(--radius-sm);
+}
+
+.chipEmail {
+  position: relative;
+  top: 0.5px; /* Geist 16/24 baseline match (.ink-down) */
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 24px;
+  color: var(--text-primary);
+}
+
+.chipEdit {
+  position: relative;
+  top: 0.5px; /* Geist 16/24 baseline match (.ink-down) */
+  flex: none;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 24px;
+  color: var(--neutral-900);
+}
+
+.chipEdit:hover {
+  text-decoration: underline;
+}
+
+/* Heading Group: gap 4. Title = Typography/Subheading, subtitle = Typography/Body */
+.heading {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.title {
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 28px;
+  color: var(--text-primary);
+}
+
+.subtitle {
+  position: relative;
+  top: 0.5px; /* Geist 16/24 baseline match (.ink-down) */
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 24px;
+  color: var(--text-secondary);
+}
+
+@media (max-width: 480px) {
+  .card {
+    padding: 48px 24px;
+  }
+}
+
+/* Hover — not designed in Figma (assumption, DESIGN.md §6); colours from tokens.css. */
+.back:hover {
+  color: var(--hover-ink);
+}

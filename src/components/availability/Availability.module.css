@@ -1,0 +1,1034 @@
+/* C5 Availability (+ C27/C41/C42 header with tabs). Values from Figma 3:6514 / 3:7424. */
+.main {
+  gap: 24px;
+  padding-top: 28px;
+}
+
+/* Back: arrow 14 + gap 6 + Geist 500 13 Text/Secondary */
+.back {
+  align-self: flex-start;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 17px;
+  color: var(--text-secondary);
+}
+
+.back:hover span {
+  text-decoration: underline;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.titleBlock {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.title {
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 31px;
+  color: var(--neutral-900);
+}
+
+.subtitle {
+  font-size: 14px;
+  line-height: 18px;
+  color: var(--text-secondary);
+}
+
+/* Timezone: 180×39, padding 10/14 + 1px #E2E0E6, gap 8, white, r10; Geist 500 13 Text/Primary */
+.timezone {
+  position: relative;
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border: 1px solid var(--border-default);
+  border-radius: 10px;
+  background: var(--neutral-0);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 17px;
+  color: var(--text-primary);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.timezone select,
+.select select {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.timezone:focus-within,
+.select:focus-within {
+  outline: 2px solid var(--action-primary);
+  outline-offset: 2px;
+}
+
+/* Save availability: padding 11/18, r10, Geist 600 14 — disabled #ECEAE7/#A09FA8, ready #18171D, saving #353241 */
+.save {
+  flex: none;
+  padding: 11px 18px;
+  border-radius: 10px;
+  background: var(--save-idle-bg);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 18px;
+  color: var(--text-faint);
+  white-space: nowrap;
+}
+
+.saveReady {
+  background: var(--neutral-900);
+  color: var(--neutral-0);
+}
+
+.saveReady:hover {
+  background: var(--neutral-850);
+}
+
+.saving {
+  background: var(--neutral-800);
+  color: var(--neutral-0);
+}
+
+/* Tabs: padding 4 + 1px #E2E0E6, gap 4, white, r12; tab padding 9/18, gap 8, r9 */
+.tabs {
+  align-self: flex-start;
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid var(--border-default);
+  border-radius: 12px;
+  background: var(--neutral-0);
+}
+
+.tab {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 18px;
+  border-radius: 9px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 18px;
+  color: var(--text-secondary);
+}
+
+.tab:not(.tabOn):hover {
+  background: var(--hover-light);
+}
+
+.tabOn {
+  background: var(--neutral-900);
+  font-weight: 600;
+  color: var(--neutral-0);
+}
+
+/* Body: left 716 + gap 24 + right 360 */
+.body {
+  display: flex;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+/* Card / Weekly hours: padding 24 + 1px #E2E0E6, gap 18, r14 */
+.weekly {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 24px;
+  border: 1px solid var(--border-default);
+  border-radius: 14px;
+}
+
+.cardHead {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* Geist 600 16 #18171D */
+.weeklyTitle {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 21px; /* Figma auto 20.8, box 21 */
+  color: var(--neutral-900);
+}
+
+/* Geist 400 13/18 Text/Secondary */
+.weeklyDesc {
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--text-secondary);
+}
+
+.days {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Day row: padding 12/0, gap 16, centred; 1px #E2E0E6 dividers */
+.day {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 0;
+}
+
+.day + .day {
+  border-top: 1px solid var(--border-default);
+}
+
+.dayCheck {
+  display: flex;
+  cursor: pointer;
+}
+
+.dayCheck:focus-within {
+  outline: 2px solid var(--action-primary);
+  outline-offset: 2px;
+  border-radius: 5px;
+}
+
+.checkOff {
+  width: 20px;
+  height: 20px;
+  border-radius: 5px;
+  background: var(--neutral-0);
+  box-shadow: inset 0 0 0 1.5px var(--card-border-warm);
+}
+
+/* Day name: 100 wide, Geist 600 14 #18171D; off: 500 neutral/500 */
+.dayName {
+  flex: none;
+  width: 100px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 18px;
+  color: var(--neutral-900);
+}
+
+.dayOff {
+  font-weight: 500;
+  color: var(--neutral-500);
+}
+
+/* Blocks: wrap, gap 8 */
+.blocks {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Time block: padding 7/12 + 1px #D8D5CF, white, r8; Geist 500 13 #18171D */
+.block {
+  padding: 7px 12px;
+  border: 1px solid var(--card-border-warm);
+  border-radius: 8px;
+  background: var(--neutral-0);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 17px;
+  color: var(--neutral-900);
+  white-space: nowrap;
+}
+
+.block:hover {
+  background: var(--hover-light);
+}
+
+/* add: 30×30, 1px #E2E0E6, r8; "+" Geist 500 16 Text/Primary */
+.add {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--border-default);
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 21px;
+  color: var(--text-primary);
+}
+
+.add:hover {
+  background: var(--hover-light);
+}
+
+.unavailable {
+  font-size: 13px;
+  line-height: 17px;
+  color: var(--neutral-500);
+}
+
+/* Copy: Geist 500 12 neutral/500; open: 600 #18171D */
+.copy {
+  flex: none;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+  color: var(--neutral-500);
+}
+
+.copy:hover,
+.copyOn {
+  font-weight: 600;
+  color: var(--neutral-900);
+}
+
+/* C25 "New block (editing)": padding 4/6, gap 6, #F3F2F0, r10 */
+.editor {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 6px;
+  border-radius: 10px;
+  background: var(--surface-warm);
+}
+
+.selWrap {
+  position: relative;
+}
+
+/* Select: 92 wide, padding 7/10 + 1px #E6E3DE (1.5px #18171D when open), white, r8; Geist 500 13 */
+.timeSelect {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 92px;
+  padding: 8px 11px;
+  border-radius: 8px;
+  background: var(--neutral-0);
+  box-shadow: inset 0 0 0 1px var(--border-warm);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 17px;
+  color: var(--neutral-900);
+  white-space: nowrap;
+}
+
+.timeSelect span {
+  flex: 1;
+  text-align: left;
+}
+
+.timeSelectOpen {
+  height: 34px;
+  padding: 8.5px 11.5px;
+  box-shadow: inset 0 0 0 1.5px var(--neutral-900);
+}
+
+.dash {
+  font-size: 13px;
+  line-height: 17px;
+  color: var(--text-secondary);
+}
+
+.ok {
+  display: flex;
+  border-radius: 8px;
+}
+
+/* ✕: 28×28, 1px #E6E3DE, r8; Geist 500 11 Text/Secondary */
+.no {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  box-shadow: inset 0 0 0 1px var(--border-warm);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 14px;
+  color: var(--text-secondary);
+}
+
+/* Time list: 190 wide, padding 6/6/10/6 + 1px #E6E3DE, white, r10, shadow 0 8 24 14%; 45px below the select top */
+.timeList {
+  position: absolute;
+  z-index: 20;
+  top: 79px;
+  left: 0;
+  width: 190px;
+  padding: 7px 7px 11px;
+  border-radius: 10px;
+  background: var(--neutral-0);
+  box-shadow:
+    inset 0 0 0 1px var(--border-warm),
+    0 8px 24px 0 rgba(0, 0, 0, 0.14);
+}
+
+.timeOptions {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  height: 196px; /* 6 options × 31 + 5 gaps × 2 */
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.timeOptions::-webkit-scrollbar {
+  display: none;
+}
+
+/* opt: 31 tall, padding 7/10, r6; Geist 400 13 #18171D; selected #F3F2F0 600 + check; in use #BEBDC4 */
+.opt {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: 7px 10px;
+  border-radius: 6px;
+  font-size: 13px;
+  line-height: 17px;
+  color: var(--neutral-900);
+}
+
+.opt:not(:disabled):hover {
+  background: var(--hover-light);
+}
+
+.optText {
+  flex: 1;
+  text-align: left;
+}
+
+.optSel {
+  background: var(--surface-warm);
+  font-weight: 600;
+}
+
+.opt:disabled {
+  color: var(--text-unavailable);
+}
+
+.inUse {
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 13px;
+}
+
+.listDivider {
+  height: 1px;
+  margin-top: 2px;
+  background: var(--border-warm);
+}
+
+.listHint {
+  margin-top: 2px;
+  font-size: 11px;
+  line-height: 14.3px;
+  color: var(--neutral-500);
+}
+
+/* Popover / Copy hours: 280 wide, padding 16 + 1px #E6E3DE, gap 10, white, r12, shadow 0 8 24 16%; 84px below the row top */
+.popover {
+  position: absolute;
+  z-index: 20;
+  top: 84px;
+  right: 0;
+  width: 280px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 17px;
+  border-radius: 12px;
+  background: var(--neutral-0);
+  box-shadow:
+    inset 0 0 0 1px var(--border-warm),
+    0 8px 24px 0 rgba(0, 0, 0, 0.16);
+}
+
+.popTitle {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 18px;
+  color: var(--neutral-900);
+}
+
+.popSub {
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--text-secondary);
+}
+
+/* C26b note: padding 8/10, #F3F2F0, r8; Geist 400 12/16 Text/Primary */
+.popNote {
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: var(--surface-warm);
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--text-primary);
+}
+
+/* opt: padding 4/0, gap 10; checkbox 18; Geist 500 13 Text/Primary */
+.popOpt {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 0;
+  cursor: pointer;
+}
+
+.popOpt:focus-within {
+  outline: 2px solid var(--action-primary);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.popOptSame {
+  cursor: default;
+}
+
+.cbOff,
+.cbSame {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 5px;
+  background: var(--neutral-0);
+  box-shadow: inset 0 0 0 1px var(--card-border-warm);
+}
+
+.cbSame {
+  background: var(--surface-warm);
+}
+
+.popDay {
+  flex: 1;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 17px;
+  color: var(--text-primary);
+}
+
+.popOptSame .popDay {
+  color: var(--neutral-500);
+}
+
+.popHint {
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 14px;
+  color: var(--neutral-500);
+}
+
+.popFoot {
+  font-size: 11px;
+  line-height: 14px;
+  color: var(--neutral-500);
+}
+
+.popActions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+/* Cancel 74×35: padding 8/14 + 1px #E6E3DE, white, r10; Copy: #18171D white */
+.popCancel {
+  padding: 8px 14px;
+  border: 1px solid var(--border-warm);
+  border-radius: 10px;
+  background: var(--neutral-0);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 17px;
+  color: var(--neutral-900);
+}
+
+.popCopy {
+  padding: 8px 14px;
+  border-radius: 10px;
+  background: var(--neutral-900);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 17px;
+  color: var(--neutral-0);
+  white-space: nowrap;
+}
+
+.popCopy:disabled {
+  background: var(--button-disabled-bg);
+  color: var(--button-disabled-text);
+}
+
+/* Approval note: padding 12/14, gap 10, #F5F6F9, r10; shield 14 + Geist 400 12/18 Text/Primary */
+.note {
+  display: flex;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--sidebar-bg);
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--text-primary);
+}
+
+/* Right column: 360, gap 16 */
+.right {
+  flex: 0 0 360px;
+  min-width: 0; /* the barter status line is wider than the card; Figma clips it */
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Cards: padding 20 + 1px #E2E0E6, gap 12, r14 */
+.card {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 20px;
+  border: 1px solid var(--border-default);
+  border-radius: 14px;
+}
+
+.rulesCard {
+  gap: 14px;
+}
+
+.barter {
+  gap: 10px;
+  overflow: hidden;
+}
+
+/* Geist 600 15 #18171D */
+.cardTitle {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 20px;
+  color: var(--neutral-900);
+}
+
+/* Geist 400 12/15.6 Text/Secondary */
+.cardDesc {
+  font-size: 12px;
+  line-height: 15.6px;
+  color: var(--text-secondary);
+}
+
+/* Figma text boxes for the descriptions: 1 line 16, 2 lines 32, 3 lines 48 (build rule 1) */
+.desc1 {
+  line-height: 16px;
+}
+.desc2 {
+  min-height: 32px;
+}
+.desc3 {
+  min-height: 48px;
+}
+
+/* Override: padding 10/12, gap 12, #F5F6F9, r10 */
+.override {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--sidebar-bg);
+}
+
+.ovDate {
+  flex: none;
+  min-width: 44px; /* Figma 44 fixed; grows for wider ranges such as "26–27" */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.ovMonth {
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 13px;
+  color: var(--neutral-500);
+}
+
+.ovRange {
+  white-space: nowrap;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 20px;
+  color: var(--neutral-900);
+}
+
+.ovText {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.ovTitle {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 17px;
+  color: var(--neutral-900);
+}
+
+.ovSub {
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--text-secondary);
+}
+
+.ovRemove {
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--neutral-500);
+}
+
+.ovRemove:hover {
+  color: var(--text-primary);
+}
+
+/* Add unavailable days: full width, padding 8/14 + 1px #E2E0E6, white, r10; Geist 600 13 */
+.outlineBtn {
+  text-align: center;
+  padding: 8px 14px;
+  border: 1px solid var(--border-default);
+  border-radius: 10px;
+  background: var(--neutral-0);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 17px;
+  color: var(--neutral-900);
+}
+
+.outlineBtn:hover {
+  background: var(--hover-light);
+}
+
+/* Rule: label (Geist 500 13 Text/Primary) + select pill (padding 7/10, gap 6, #F5F6F9, r8) */
+.rule {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ruleLabel {
+  flex: 1;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 17px;
+  color: var(--text-primary);
+}
+
+.select {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 10px;
+  border-radius: 8px;
+  background: var(--sidebar-bg);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 17px;
+  color: var(--neutral-900);
+  white-space: nowrap;
+}
+
+/* Reset to recommended: Geist 600 12 Text/Primary */
+.reset {
+  align-self: flex-start;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 16px;
+  color: var(--text-primary);
+}
+
+.reset:hover {
+  text-decoration: underline;
+}
+
+/* Status: dot 8 #18171D + Geist 600 13 #18171D (clipped by the card as in Figma) */
+.status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 344px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 17px;
+  color: var(--neutral-900);
+  white-space: nowrap;
+}
+
+.statusDot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--neutral-900);
+}
+
+/* Floating booking link: fixed bottom-right; padding 8/8/8/16 + 1px, gap 10, pill, shadow 0 8 24 14% */
+.floating {
+  min-width: 329px; /* Figma hug width (build rule 2) */
+  position: fixed;
+  z-index: 10;
+  right: 32px;
+  bottom: 24px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 8px 8px 16px;
+  border: 1px solid var(--border-default);
+  border-radius: 999px;
+  background: var(--neutral-0);
+  box-shadow: 0 8px 24px 0 rgba(0, 0, 0, 0.14);
+}
+
+.floatText {
+  display: flex;
+  flex-direction: column;
+}
+
+.floatLabel {
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 14px;
+  color: var(--text-secondary);
+}
+
+.floatLink {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 17px;
+  color: var(--neutral-900);
+}
+
+.floatCopy {
+  width: 63px; /* Figma hug widths (build rule 2) */
+  padding: 8px 14px;
+  border: 1px solid var(--border-default);
+  border-radius: 999px;
+  background: var(--neutral-0);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 17px;
+  color: var(--neutral-900);
+}
+
+.floatCopy:hover {
+  background: var(--hover-light);
+}
+
+.floatOpen {
+  width: 84px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: var(--neutral-900);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 17px;
+  color: var(--neutral-0);
+}
+
+/* Unsaved changes modal (C41/C42): 440 wide, padding 24, gap 14, r18, shadow 0 8 24 20%; centred */
+.modalLayer {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.scrim {
+  position: fixed;
+  inset: 0;
+  background: rgba(24, 23, 29, 0.45);
+}
+
+.unsaved {
+  position: relative;
+  width: 440px;
+  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 24px;
+  border-radius: 18px;
+  background: var(--neutral-0);
+  box-shadow: 0 8px 24px 0 rgba(0, 0, 0, 0.2);
+}
+
+/* Geist 600 18 #18171D */
+.unsavedTitle {
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 23px;
+  color: var(--neutral-900);
+}
+
+/* Geist 400 14/21 Text/Secondary */
+.unsavedBody {
+  font-size: 14px;
+  line-height: 21px;
+  color: var(--text-secondary);
+}
+
+.unsavedFooter {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.discard,
+.saveLeave {
+  flex: 1;
+  text-align: center;
+  padding: 11px 18px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 18px;
+}
+
+.discard {
+  border: 1px solid var(--border-default);
+  background: var(--neutral-0);
+  color: var(--neutral-900);
+}
+
+.discard:hover {
+  background: var(--hover-light);
+}
+
+.saveLeave {
+  background: var(--neutral-900);
+  color: var(--neutral-0);
+}
+
+.saveLeave:hover {
+  background: var(--neutral-850);
+}
+
+/* Keep editing / Stay on Availability: Geist 600 13 Text/Primary, centred */
+.stay {
+  align-self: stretch;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 17px;
+  color: var(--text-primary);
+  text-align: center;
+}
+
+.stay:hover {
+  text-decoration: underline;
+}
+
+/* Between designed widths: stack (same order and styles) */
+@media (max-width: 1180px) {
+  .body {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .right {
+    flex: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .main {
+    padding-bottom: 112px; /* room to scroll the last card above the fixed booking-link bar */
+  }
+  .header {
+    flex-wrap: wrap;
+  }
+  .titleBlock {
+    flex-basis: 100%;
+  }
+  .day {
+    flex-wrap: wrap;
+  }
+  .blocks {
+    flex-basis: 100%;
+    order: 3;
+  }
+  .copy {
+    margin-left: auto;
+  }
+  .popover {
+    left: 0;
+    right: auto;
+    max-width: calc(100vw - 48px);
+  }
+  .floating {
+    left: 16px;
+    right: 16px;
+    bottom: 16px;
+    min-width: 0;
+  }
+  .floatCopy,
+  .floatOpen {
+    width: auto;
+    flex: none;
+  }
+  .editor {
+    flex-wrap: wrap;
+    max-width: 100%;
+  }
+  .floatText {
+    flex: 1;
+    min-width: 0;
+  }
+  .status {
+    width: auto;
+    white-space: normal;
+  }
+}
+
+/* Hover — not designed in Figma (assumption, DESIGN.md §6); colours from tokens.css. */
+.dayCheck:hover > :is(img, span),
+.popOpt:not(.popOptSame):hover > :is(img, span[aria-hidden="true"]) {
+  border-radius: 5px;
+  box-shadow: 0 0 0 4px var(--hover-halo);
+}
+.floatOpen:hover,
+.popCopy:not(:disabled):hover {
+  background: var(--hover-dark);
+}
+.timeSelect:hover,
+.no:hover,
+.popCancel:hover {
+  background: var(--hover-light);
+}
+.ok:hover {
+  opacity: 0.85;
+}

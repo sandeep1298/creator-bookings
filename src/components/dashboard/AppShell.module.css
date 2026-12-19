@@ -1,0 +1,32 @@
+.shell {
+  display: flex;
+  min-height: 100dvh;
+  background: var(--neutral-0);
+}
+
+/* Figma "Main" sits at x=260 (6px under the sidebar) with padding-left 40, so content starts at x=300. */
+.main {
+  flex: 1;
+  min-width: 0;
+  max-width: 1174px;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  padding: 32px 40px 48px 34px;
+}
+
+@media (max-width: 1023px) {
+  .shell {
+    flex-direction: column;
+  }
+  .main {
+    max-width: none;
+    padding: 32px 24px 48px;
+  }
+}
+
+@media (max-width: 480px) {
+  .main {
+    padding: 24px 16px 48px;
+  }
+}

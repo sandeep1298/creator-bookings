@@ -1,0 +1,303 @@
+.layer {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  overflow-y: auto;
+  /* Figma: modal top at y=245 in the 1024 frame */
+  padding: max(16px, calc((100dvh - 1024px) / 2 + 245px)) 16px 16px;
+}
+
+/* Scrim #18171D 45% */
+.scrim {
+  position: fixed;
+  inset: 0;
+  background: rgba(24, 23, 29, 0.45);
+}
+
+/* Modal: 560 wide, padding 28, gap 18, white, r18, shadow 0 8 24 #000 20% */
+.modal {
+  position: relative;
+  width: 560px;
+  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 28px;
+  background: var(--neutral-0);
+  border-radius: 18px;
+  box-shadow: 0 8px 24px 0 rgba(0, 0, 0, 0.2);
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.headText {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+/* Geist 600 19 #18171D */
+.title {
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 25px; /* Figma auto 24.7, box 25 */
+  color: var(--neutral-900);
+}
+
+.sub {
+  font-size: 13px;
+  line-height: 17px;
+  color: var(--text-secondary);
+}
+
+/* ✕ Geist 400 15 */
+.close {
+  width: 13px; /* Figma text box (✕ comes from a fallback font) */
+  text-align: left;
+  white-space: nowrap;
+  font-size: 15px;
+  line-height: 20px; /* Figma auto 19.5 */
+  color: var(--text-secondary);
+}
+
+.close:hover {
+  color: var(--text-primary);
+}
+
+.reason {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+/* Geist 600 13 Text/Primary */
+.label {
+  float: left;
+  padding: 0;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 17px;
+  color: var(--text-primary);
+}
+
+/* Reason chips: wrap, gap 8; padding 7/12 (+1px stroke when not selected), pill; Geist 500 13 */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.chip {
+  padding: 7px 12px;
+  border: 1px solid var(--border-default);
+  border-radius: 999px;
+  background: var(--neutral-0);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 17px;
+  color: var(--text-primary);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.chip:hover {
+  background: var(--hover-light);
+}
+
+.chipOn,
+.chipOn:hover {
+  border: 0;
+  background: var(--neutral-900);
+  color: var(--neutral-0);
+}
+
+.chip:focus-within {
+  outline: 2px solid var(--action-primary);
+  outline-offset: 2px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.labelRow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.optional {
+  font-size: 13px;
+  line-height: 17px;
+  color: var(--neutral-500);
+}
+
+.help {
+  font-size: 12px;
+  line-height: 17px;
+  color: var(--text-secondary);
+}
+
+/* Textarea: padding 12/14/10/14 + 1.5px stroke (#18171D when focused), r10, gap 10 */
+.textareaBox {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 13.5px 15.5px 11.5px;
+  border-radius: 10px;
+  box-shadow: inset 0 0 0 1.5px var(--border-default);
+}
+
+.textareaBox:focus-within {
+  box-shadow: inset 0 0 0 1.5px var(--neutral-900);
+}
+
+/* Geist 400 14/21; placeholder #A09FA8 */
+.textarea {
+  width: 100%;
+  min-height: 42px;
+  resize: none;
+  font-size: 14px;
+  line-height: 21px;
+  color: var(--text-primary);
+  outline: none;
+}
+
+.textarea::placeholder {
+  color: var(--text-faint);
+  opacity: 1;
+}
+
+/* Figma draws a 1.5px caret + gap 2 before the placeholder while focused */
+.textarea:focus:placeholder-shown {
+  text-indent: 3.5px;
+}
+
+.count {
+  align-self: flex-end;
+  font-size: 11px;
+  line-height: 14px;
+  color: var(--neutral-500);
+}
+
+/* Send booking link: checkbox 18 + gap 10 + text (gap 2) */
+.check {
+  display: flex;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.cbOff {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 5px;
+  box-shadow: inset 0 0 0 1.5px var(--border-default);
+}
+
+.check:focus-within .cbOff,
+.check:focus-within img {
+  outline: 2px solid var(--action-primary);
+  outline-offset: 2px;
+}
+
+.checkText {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.checkTitle {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 18px;
+  color: var(--neutral-900);
+}
+
+.checkSub {
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--text-secondary);
+}
+
+/* What happens: padding 10/12, gap 8, #F5F6F9, r10; Geist 400 12/17 Text/Primary */
+.what {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--sidebar-bg);
+  font-size: 12px;
+  line-height: 17px;
+  color: var(--text-primary);
+}
+
+/* Footer: right-aligned, gap 10 */
+.footer {
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+/* Cancel 85×42: padding 11/18 + 1px #E2E0E6, white, r10; Geist 600 14 #18171D */
+.cancel {
+  padding: 11px 18px;
+  border: 1px solid var(--border-default);
+  border-radius: 10px;
+  background: var(--neutral-0);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 18px;
+  color: var(--neutral-900);
+}
+
+.cancel:hover {
+  background: var(--hover-light);
+}
+
+/* Decline request 142×40: padding 11/18, #D94848, r10; white */
+.decline {
+  padding: 11px 18px;
+  border-radius: 10px;
+  background: var(--danger);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 18px;
+  color: var(--neutral-0);
+}
+
+.decline:hover {
+  filter: brightness(0.94);
+}
+
+@media (max-width: 560px) {
+  .modal {
+    padding: 24px 16px;
+  }
+  .chip {
+    white-space: normal;
+  }
+}
+
+/* Hover — not designed in Figma (assumption, DESIGN.md §6); colours from tokens.css. */
+.check:hover > :is(img, span[aria-hidden="true"]) {
+  border-radius: 5px;
+  box-shadow: 0 0 0 4px var(--hover-halo);
+}

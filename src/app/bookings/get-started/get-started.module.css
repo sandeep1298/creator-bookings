@@ -1,0 +1,417 @@
+/* C0 (alt) Bookings first-time intro, Figma 3:6382. Main here starts at x=266 with padding 40 (content at x=306), gap 20. */
+.main {
+  gap: 20px;
+  padding: 40px 40px 48px;
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* Geist 600 28 #18171D */
+.title {
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 36px; /* Figma auto 36.4, box 36 */
+  color: var(--neutral-900);
+}
+
+.subtitle {
+  font-size: 14px;
+  line-height: 18px;
+  color: var(--text-secondary);
+}
+
+/* Intro Hero: #18171D, r24, padding 52/56, gap 40, centred, clips */
+.hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  padding: 52px 56px;
+  border-radius: 24px;
+  background: var(--neutral-900);
+  overflow: hidden;
+}
+
+.copy {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* Geist 600 12, +2px tracking, #AAA8B4 */
+.eyebrow {
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 16px;
+  letter-spacing: 2px;
+  color: var(--on-dark-eyebrow);
+}
+
+/* Geist 600 38/46 white */
+.headline {
+  font-size: 38px;
+  font-weight: 600;
+  line-height: 46px;
+  color: var(--neutral-0);
+}
+
+/* Geist 400 16/25 #C8C7D0, 520 wide */
+.body {
+  max-width: 520px;
+  font-size: 16px;
+  line-height: 25px;
+  color: var(--on-dark-muted);
+}
+
+/* Set up bookings: padding 14/22, gap 8, white, r12; Geist 600 15 #18171D */
+.cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 22px;
+  border-radius: 12px;
+  background: var(--neutral-0);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 20px;
+  color: var(--neutral-900);
+}
+
+.cta:hover {
+  background: var(--neutral-50);
+}
+
+/* Geist 400 13 #9695A0 */
+.fine {
+  font-size: 13px;
+  line-height: 17px;
+  color: var(--on-dark-faint);
+}
+
+/* Visual: 360×300 with three rings, a 3°-rotated request card and a tag */
+.visual {
+  position: relative;
+  flex: none;
+  width: 360px;
+  height: 300px;
+}
+
+.ring {
+  position: absolute;
+  border-radius: 50%;
+}
+
+.ring1 {
+  left: 20px;
+  top: -60px;
+  width: 420px;
+  height: 420px;
+  box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.07);
+}
+
+.ring2 {
+  left: 80px;
+  top: 0;
+  width: 300px;
+  height: 300px;
+  box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.09);
+}
+
+.ring3 {
+  left: 140px;
+  top: 60px;
+  width: 180px;
+  height: 180px;
+  box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.12);
+}
+
+/* Preview / New request: 260 wide, padding 16, gap 10, white, r14, shadow 0 8 24 25%, rotated 3° */
+.preview {
+  position: absolute;
+  left: 36.97px;
+  top: 76.73px;
+  width: 260px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px;
+  border-radius: 14px;
+  background: var(--neutral-0);
+  box-shadow: 0 8px 24px 0 rgba(0, 0, 0, 0.25);
+  transform: rotate(3deg);
+}
+
+.pvTop {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pvAvatar {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 12px;
+  background: var(--sidebar-bg);
+  font-size: 9px;
+  font-weight: 600;
+  line-height: 12px;
+  color: var(--text-primary);
+}
+
+.pvText {
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap; /* single lines in Figma; never wrap inside the tilted card */
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.pvName,
+.pvPrice {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 17px;
+  color: var(--neutral-900);
+}
+
+.pvMeta {
+  font-size: 11px;
+  line-height: 14px;
+  color: var(--text-secondary);
+}
+
+.pvButtons {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.pvDecline,
+.pvAccept {
+  flex: 1;
+  padding: 8px 14px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 17px;
+  text-align: center;
+}
+
+.pvDecline {
+  border: 1px solid var(--border-default);
+  background: var(--neutral-0);
+  color: var(--neutral-900);
+}
+
+.pvAccept {
+  background: var(--neutral-900);
+  color: var(--neutral-0);
+}
+
+/* Preview / Tag: padding 6/10, gap 6, white pill, shadow 0 8 24 20%; Geist 600 11 #18171D */
+.tag {
+  position: absolute;
+  left: 150px;
+  top: 210px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: var(--neutral-0);
+  box-shadow: 0 8px 24px 0 rgba(0, 0, 0, 0.2);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 14px;
+  color: var(--neutral-900);
+  white-space: nowrap;
+}
+
+/* Get started: 1px #E2E0E6, r20, clips */
+.started {
+  border: 1px solid var(--border-default);
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+/* Head: padding 18/28, 1px bottom stroke, gap 10 */
+.startedHead {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 18px 28px 17px;
+  border-bottom: 1px solid var(--border-default);
+}
+
+/* Geist 600 12, +1.6px tracking, Text/Secondary */
+.startedLabel {
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 16px;
+  letter-spacing: 1.6px;
+  color: var(--text-secondary);
+}
+
+.flex {
+  flex: 1;
+}
+
+.progress {
+  display: flex;
+  gap: 4px;
+}
+
+.progress span {
+  width: 28px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--border-default);
+}
+
+.done {
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+  color: var(--text-secondary);
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+/* Step: padding 24/28/28/28, gap 10; first has a 1px right stroke */
+.step {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 24px 28px 28px;
+}
+
+.step + .step {
+  border-left: 1px solid var(--border-default);
+}
+
+/* Num: 30×30, #F5F6F9, r8; Geist 600 13 Text/Primary */
+.num {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: var(--sidebar-bg);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 17px;
+  color: var(--text-primary);
+}
+
+/* Geist 600 17 #18171D */
+.stepTitle {
+  position: relative;
+  top: 0.5px; /* baseline match, measured (build rule 3) */
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 22px; /* Figma auto 22.1, box 22 */
+  color: var(--neutral-900);
+}
+
+/* Geist 400 14/21 Text/Secondary */
+.stepDesc {
+  position: relative;
+  top: 0.5px; /* baseline match, measured (build rule 3) */
+  font-size: 14px;
+  line-height: 21px;
+  color: var(--text-secondary);
+}
+
+.spacer {
+  width: 1px;
+  height: 4px;
+}
+
+/* Set hours & prices: padding 8/14, gap 8, #18171D, r10; Geist 600 13 white */
+.stepBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  background: var(--neutral-900);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 17px;
+  color: var(--neutral-0);
+}
+
+.stepBtn:hover {
+  background: var(--neutral-850);
+}
+
+.titleRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Optional chip: padding 4/10, #F5F6F9, pill; Geist 500 11 */
+.chip {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--sidebar-bg);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 14px;
+  color: var(--text-primary);
+}
+
+@media (max-width: 1180px) {
+  .hero {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 760px) {
+  .hero {
+    padding: 40px 24px;
+  }
+  .visual {
+    transform: scale(0.8);
+    transform-origin: 0 0;
+    margin-bottom: -60px;
+  }
+  .steps {
+    grid-template-columns: 1fr;
+  }
+  .step + .step {
+    border-left: 0;
+    border-top: 1px solid var(--border-default);
+  }
+  .startedHead {
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 420px) {
+  .visual {
+    transform: scale(0.7);
+    margin-bottom: -90px;
+  }
+  .headline br {
+    display: none;
+  }
+}

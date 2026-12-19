@@ -1,0 +1,329 @@
+/* C27 Add unavailable days (3:8199): 560 wide at y=60 in the 1024 frame; padding 28, gap 18, r18 */
+.layer {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  overflow-y: auto;
+  padding: max(16px, calc((100dvh - 1024px) / 2 + 60px)) 16px 16px;
+}
+
+.scrim {
+  position: fixed;
+  inset: 0;
+  background: rgba(24, 23, 29, 0.45);
+}
+
+.modal {
+  position: relative;
+  width: 560px;
+  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 28px;
+  border-radius: 18px;
+  background: var(--neutral-0);
+  box-shadow: 0 8px 24px 0 rgba(0, 0, 0, 0.2);
+}
+
+.head {
+  display: flex;
+  gap: 12px;
+}
+
+.headText {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* Geist 600 20/26 #18171D */
+.title {
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 26px;
+  color: var(--neutral-900);
+}
+
+.sub {
+  font-size: 13px;
+  line-height: 17px;
+  color: var(--text-secondary);
+}
+
+.close {
+  align-self: flex-start;
+  width: 13px;
+  text-align: left;
+  font-size: 15px;
+  line-height: 20px;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+/* Calendar: padding 16 + 1px #E6E3DE, gap 6, r12 */
+.calendar {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 17px;
+  border-radius: 12px;
+  box-shadow: inset 0 0 0 1px var(--border-warm);
+}
+
+.calHead {
+  display: flex;
+  align-items: center;
+  height: 18px;
+}
+
+.nav {
+  display: flex;
+}
+
+.nav:disabled {
+  cursor: default;
+}
+
+/* Geist 600 14 #18171D, centred */
+.month {
+  flex: 1;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 18px;
+  text-align: center;
+  color: var(--neutral-900);
+}
+
+/* Weekdays: 24 tall, Geist 500 11 neutral/500 */
+.weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  height: 24px;
+  align-items: center;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 14px;
+  color: var(--neutral-500);
+  text-align: center;
+}
+
+.grid {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.week {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+}
+
+.cell {
+  height: 36px;
+}
+
+/* Day: Geist 400 13 #18171D; past #BEBDC4; already unavailable neutral/500; range start/end #18171D white 600; middle #E2E0E6 600 */
+.day {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  line-height: 17px;
+  color: var(--neutral-900);
+}
+
+.day:not(:disabled):hover {
+  background: var(--hover-light);
+  border-radius: 8px;
+}
+
+.past {
+  color: var(--text-unavailable);
+}
+
+.blocked {
+  color: var(--neutral-500);
+}
+
+.mid,
+.mid:not(:disabled):hover {
+  border-radius: 0;
+  background: var(--border-default);
+  font-weight: 600;
+}
+
+.start,
+.end,
+.start:not(:disabled):hover,
+.end:not(:disabled):hover {
+  background: var(--neutral-900);
+  font-weight: 600;
+  color: var(--neutral-0);
+}
+
+.start {
+  border-radius: 8px 0 0 8px;
+}
+
+.end {
+  border-radius: 0 8px 8px 0;
+}
+
+.start.end {
+  border-radius: 8px;
+}
+
+/* Geist 400 11 neutral/500 */
+.calNote {
+  font-size: 11px;
+  line-height: 14px;
+  color: var(--neutral-500);
+}
+
+/* Summary: padding 10/12, gap 8, #F3F2F0, r10; Geist 600 13 #18171D */
+.summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--surface-warm);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 17px;
+  color: var(--neutral-900);
+}
+
+.noteField {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.noteLabel {
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 16px;
+  color: var(--text-primary);
+}
+
+/* Field: 40 tall, padding 10/12 + 1px #E6E3DE, r10; Geist 400 14 #18171D */
+.input {
+  height: 40px;
+  padding: 0 13px;
+  border-radius: 10px;
+  box-shadow: inset 0 0 0 1px var(--border-warm);
+  font-size: 14px;
+  line-height: 18px;
+  color: var(--neutral-900);
+  outline: none;
+}
+
+.input:focus {
+  box-shadow: inset 0 0 0 1px var(--neutral-900);
+}
+
+/* Affected calls: padding 14/16, gap 10, #FFF4E5, r12 */
+.affected {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: var(--amber-bg);
+}
+
+.affHead {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 17px;
+  color: var(--amber-text);
+}
+
+.call {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.callName {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 17px;
+  color: var(--neutral-900);
+}
+
+.callDetail {
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--text-secondary);
+}
+
+/* Geist 400 13/19 #B06810 */
+.affNote {
+  font-size: 13px;
+  line-height: 19px;
+  color: var(--amber-text);
+}
+
+.footer {
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.cancel {
+  padding: 11px 18px;
+  border: 1px solid var(--border-warm);
+  border-radius: 10px;
+  background: var(--neutral-0);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 18px;
+  color: var(--neutral-900);
+}
+
+.cancel:hover {
+  background: var(--hover-light);
+}
+
+.add {
+  padding: 11px 18px;
+  border-radius: 10px;
+  background: var(--neutral-900);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 18px;
+  color: var(--neutral-0);
+}
+
+.add:disabled {
+  background: var(--button-disabled-bg);
+  color: var(--button-disabled-text);
+}
+
+@media (max-width: 560px) {
+  .modal {
+    padding: 24px 16px;
+  }
+  .call {
+    flex-wrap: wrap;
+  }
+}
+
+/* Hover — not designed in Figma (assumption, DESIGN.md §6); colours from tokens.css. */
+.close:hover {
+  color: var(--hover-ink);
+}
+.add:not(:disabled):hover {
+  background: var(--hover-dark);
+}

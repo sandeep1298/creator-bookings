@@ -1,0 +1,121 @@
+/* Design tokens. Values read from the Figma library (see DESIGN.md §2). Light mode only. */
+:root {
+  /* Semantic colours (library variables) */
+  --text-primary: #353241;
+  --text-secondary: #5f5f69;
+  --text-tertiary: #6c6c77;
+  --text-inverse: #ffffff;
+  --text-error: #9c2226;
+  --icon-primary: #353241;
+  --icon-secondary: #5f5f69;
+  --icon-error: #e5484d;
+  --border-default: #e2e0e6;
+  --border-subtle: #f0eeeb;
+  --border-error: #e5484d;
+  --surface-base: #f1f0ec;
+  --surface-muted: #fafaf8;
+  --surface-raised: #ffffff;
+  --action-primary: #592eff;
+  --action-secondary: #fafaf8;
+
+  /* Accent (3g theme picker modes) */
+  --accent-purple: #592eff;
+  --accent-charcoal: #2b2b2b;
+  --accent-orange: #ff4d00;
+  --accent-red: #e9281f;
+
+  /* Primitives */
+  --neutral-0: #ffffff;
+  --neutral-25: #fafaf8;
+  --neutral-50: #f5f4f7;
+  --neutral-150: #f0eeeb;
+  --neutral-200: #e2e0e6;
+  --neutral-500: #8a8a96;
+  --neutral-525: #868692;
+  --neutral-550: #6c6c77;
+  --neutral-600: #5f5f69;
+  --neutral-800: #353241;
+  --neutral-850: #2d2c34;
+  --neutral-900: #18171d;
+  --neutral-950: #0d0c10;
+  --neutral-1000: #000000;
+  --red-500: #e5484d;
+  --red-700: #9c2226;
+
+  /* Hard-coded in Figma (not bound to a library variable) */
+  --button-disabled-bg: #e5e5e8;
+  --button-disabled-text: #a6a6ad;
+  --error-strong: #db332e; /* login error stroke + message */
+  --input-error-text: #17171c;
+  --button-muted-bg: #8a8a94; /* 3f Continue while a photo error is shown */
+  --chip-bg: #f2f2f5; /* 3f username suggestion chips */
+  --try-label: #73737a;
+
+  /* Bookings (hard-coded in Figma) */
+  --sidebar-bg: #f5f6f9; /* also the cool-grey chips, date tiles and slot-conflict row */
+  --stat-border: #ededed;
+  --stat-inner: #f5f5f5;
+  --stat-label: #757575;
+  --trend-green: #339933;
+  --trend-muted: #929292;
+  --violet-100: #e5deeb;
+  --amber-bg: #fff4e5;
+  --amber-text: #b06810;
+  --dark-chip: #2e2d34; /* chips and buttons on the dark next-call card */
+  --on-dark-muted: #c8c7d0;
+  --toast-green: #2e9260;
+  --danger: #d94848; /* Decline request, Join now, Cancel all upcoming calls */
+  --card-border-warm: #d8d5cf;
+
+  /* Radius / spacing / elevation (library) */
+  --radius-sm: 8px;
+  --space-100: 8px;
+  --space-300: 24px;
+  --elevation-md: 0 4px 12px 0 rgba(0, 0, 0, 0.08);
+
+  /* Component colours from Figma fills that are not library variables (were hard-coded in components) */
+  --toast-decline-bg: #1a9e58; /* C32 decline toast */
+  --preview-scroll-thumb: #8a8a94; /* 3g site preview scrollbar thumb */
+  --on-dark-faint: #9695a0; /* small print on dark (C0 hero) */
+  --on-dark-eyebrow: #aaa8b4; /* eyebrow on dark (C0 hero) */
+  --text-faint: #a09fa8; /* placeholder / idle Save text */
+  --live-text: #be2828; /* “LIVE” label */
+  --live-bg: #ffebeb; /* “Live” chip */
+  --soon-bg: #eafaf0; /* “Starts in 8 min” chip */
+  --text-unavailable: #bebdc4; /* past days, times in use */
+  --preview-dot: #d1d1d1; /* 3g carousel dots */
+  --placeholder-fill: #d9d9d9; /* lo-fi image, scroll track, slider thumb */
+  --border-warm: #e6e3de; /* Availability controls */
+  --save-idle-bg: #eceae7; /* Save availability (no changes) */
+  --surface-warm: #f3f2f0; /* Availability editor, selected time, notes */
+  --danger-tint: #fff5f5; /* Decline (outline) hover */
+
+  /* L0 lo-fi landing page greys (Figma 1:1604) */
+  --lofi-nav-bg: #f5f5f5;
+  --lofi-hero-bg: #fafafa;
+  --lofi-logo: #bfbfbf;
+  --lofi-link: #737373;
+  --lofi-ink: #000100;
+  --lofi-join-bg: #1e1e1e;
+  --lofi-eyebrow: #8c8c8c;
+  --lofi-headline: #333333;
+  --lofi-primary-bg: #4d4d4d;
+  --lofi-secondary-border: #b3b3b3;
+  --lofi-image-bg: var(--placeholder-fill);
+
+  /* Interaction states and motion — NOT designed in Figma (assumption, DESIGN.md §6). Colours reuse design tokens. */
+  --hover-light: var(--neutral-50); /* white / outline controls */
+  --hover-dark: var(--neutral-850); /* near-black controls */
+  --hover-ink: var(--neutral-900); /* text links and icon buttons */
+  --hover-halo: var(--neutral-150); /* ring around checkboxes */
+  --hover-tint: brightness(0.94); /* coloured controls (purple, red) */
+  --motion-fast: 120ms;
+  --motion-base: 180ms;
+  --motion-slow: 240ms;
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  /* Font stacks (set by next/font in layout.tsx) */
+  --font-geist: var(--font-geist-loaded), sans-serif;
+  --font-inter: var(--font-inter-loaded), sans-serif;
+  --font-manrope: var(--font-manrope-loaded), sans-serif;
+}

@@ -1,0 +1,68 @@
+.avatar {
+  position: relative;
+  flex: none;
+  display: block;
+  border-radius: 50%;
+  overflow: hidden;
+}
+
+.avatar img {
+  position: absolute;
+  max-width: none;
+}
+
+.cover {
+  object-fit: cover;
+}
+
+/* Section Head: 18 tall, gap 8, centred */
+.sectionHead {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 18px;
+}
+
+/* Geist 600 11, +0.6px tracking, Text/Secondary */
+.sectionLabel {
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 14px; /* Figma auto 14.3, box 14 */
+  letter-spacing: 0.6px;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+/* Count badge: padding 2/7, #F5F6F9, pill; Geist 600 11 #18171D */
+.countBadge {
+  min-width: 22px; /* Figma hug width; text left at the 7px padding */
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--sidebar-bg);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 14px;
+  color: var(--neutral-900);
+}
+
+.flex {
+  flex: 1;
+}
+
+/* Geist 400 12, neutral/500 */
+.sectionNote {
+  font-size: 12px;
+  line-height: 16px; /* Figma auto 15.6, box 16 */
+  color: var(--neutral-500);
+  text-align: right;
+}
+
+@media (max-width: 640px) {
+  .sectionHead {
+    flex-wrap: wrap;
+  }
+  .sectionNote {
+    width: 100%;
+    text-align: left;
+  }
+}

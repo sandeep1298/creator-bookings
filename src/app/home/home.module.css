@@ -1,0 +1,90 @@
+/* Placeholder dashboard (C51): padding 32/40, gap 24 */
+.main {
+  gap: 24px;
+  padding-bottom: 32px;
+}
+
+.title {
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 31px;
+  color: var(--neutral-900);
+}
+
+.subtitle {
+  font-size: 14px;
+  line-height: 18px;
+  color: var(--text-secondary);
+}
+
+/* stats: 4 cards, gap 16 */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+/* ph: padding 20 + 1px #E2E0E6, gap 10, white, r14; 110 tall */
+.ph {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  height: 110px;
+  padding: 20px;
+  border: 1px solid var(--border-default);
+  border-radius: 14px;
+  background: var(--neutral-0);
+}
+
+.barTitle {
+  width: 90px;
+  height: 10px;
+  border-radius: 5px;
+  background: var(--card-border-warm);
+}
+
+.barValue {
+  width: 60px;
+  height: 22px;
+  border-radius: 6px;
+  background: var(--border-default);
+}
+
+/* row: 2 cards 380 tall, gap 16; lines 10 tall, gap 12 */
+.row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.big {
+  gap: 12px;
+  height: 380px;
+}
+
+.line,
+.lineDark {
+  max-width: 100%;
+  height: 10px;
+  border-radius: 5px;
+  background: var(--border-default);
+}
+
+.lineDark {
+  background: var(--card-border-warm);
+}
+
+@media (max-width: 1023px) {
+  .stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .stats {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

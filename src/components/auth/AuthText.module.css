@@ -1,0 +1,88 @@
+/* Shared small pieces of the 3b / 3c / recovery / OTP cards. */
+
+/* Field Group (3b): gap 8 */
+.fieldGroup {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Frame 37/38 (3c): gap 12 */
+.fieldGroup12 {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Forgot Row: right-aligned Typography/Label in #18171D */
+.forgotRow {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.strongLink {
+  position: relative;
+  top: 0.5px; /* Geist 16/24 baseline match (.ink-down) */
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 24px;
+  color: var(--neutral-900);
+}
+
+.strongLink:hover {
+  text-decoration: underline;
+}
+
+/* "Password Requirements": Inter 400 12, Text/Tertiary */
+.hint {
+  font-family: var(--font-inter);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 15px; /* Figma auto 14.52, box 15 */
+  color: var(--text-tertiary);
+}
+
+/* 3c error text is a fixed 462-wide box after the icon (it overflows the row in Figma; clipped there) */
+.longError {
+  white-space: nowrap;
+}
+
+@media (max-width: 600px) {
+  .longError {
+    white-space: normal;
+  }
+}
+
+/* "Didn't get it? Resend link": Inter 400 13, Text/Tertiary */
+.resendLink {
+  align-self: flex-start;
+  font-family: var(--font-inter);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 16px; /* Figma auto 15.73, box 16 */
+  color: var(--text-tertiary);
+}
+
+.resendLink a:hover {
+  text-decoration: underline;
+}
+
+/* OTP Resend Wrap: centred, gap 4, Geist 400 12/16 */
+.resendWrap {
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 16px;
+  color: var(--text-secondary);
+}
+
+.resendAction {
+  color: var(--text-primary);
+}
+
+button.resendAction:hover {
+  text-decoration: underline;
+}

@@ -1,0 +1,27 @@
+.row {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.digit {
+  width: 56px;
+  height: 56px;
+  min-width: 0;
+  flex: 0 1 56px;
+  background: var(--surface-raised);
+  border-radius: var(--radius-sm);
+  box-shadow: inset 0 0 0 1px var(--border-default);
+  font-family: var(--font-inter);
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 24px; /* Figma auto 24.2, box 24 */
+  text-align: center;
+  color: var(--input-error-text);
+  outline: none;
+}
+
+.invalid .digit {
+  box-shadow: inset 0 0 0 1.5px var(--error-strong);
+  color: var(--error-strong);
+}

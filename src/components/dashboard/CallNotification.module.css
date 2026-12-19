@@ -1,0 +1,150 @@
+/* 360 wide, fixed 24px from the top-right; padding 16 + 1px #E2E0E6, gap 12, white, r16, shadow 0 12 32 18% */
+.card {
+  position: fixed;
+  z-index: 60;
+  top: 24px;
+  right: 24px;
+  width: 360px;
+  max-width: calc(100vw - 32px);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid var(--border-default);
+  border-radius: 16px;
+  background: var(--neutral-0);
+  box-shadow: 0 12px 32px 0 rgba(0, 0, 0, 0.18);
+}
+
+.head {
+  display: flex;
+  gap: 12px;
+}
+
+/* 40 circle #F5F6F9, "K" Geist 600 15 Text/Primary */
+.avatar {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 20px;
+  background: var(--sidebar-bg);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 20px;
+  color: var(--text-primary);
+}
+
+.text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+/* Geist 600 11, +0.4px, Text/Secondary; live: #BE2828 with an 8px #D94848 dot */
+.label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 14px;
+  letter-spacing: 0.4px;
+  color: var(--text-secondary);
+}
+
+.liveLabel {
+  color: var(--live-text);
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--danger);
+}
+
+/* Geist 600 15/19.5 #18171D */
+.title {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 19.5px;
+  min-height: 20px;
+  color: var(--neutral-900);
+}
+
+.meta {
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--text-secondary);
+}
+
+/* ✕: Geist 500 13 neutral/500, 12px box */
+.close {
+  align-self: flex-start;
+  width: 12px;
+  text-align: left;
+  white-space: nowrap;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 17px;
+  color: var(--neutral-500);
+}
+
+.close:hover {
+  color: var(--text-primary);
+}
+
+.actions {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+/* Secondary (160×35): padding 8/14 + 1px, white, r10; primary (158×33): #18171D (live #D94848); Geist 600 13 */
+.secondary,
+.primary {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 17px;
+  white-space: nowrap;
+}
+
+.secondary {
+  border: 1px solid var(--border-default);
+  background: var(--neutral-0);
+  color: var(--neutral-900);
+}
+
+.secondary:hover {
+  background: var(--hover-light);
+}
+
+.primary {
+  background: var(--neutral-900);
+  color: var(--neutral-0);
+}
+
+.join {
+  background: var(--danger);
+}
+
+/* Hover — not designed in Figma (assumption, DESIGN.md §6); colours from tokens.css. */
+.primary:hover {
+  background: var(--hover-dark);
+}
+.join:hover {
+  background: var(--danger);
+  filter: var(--hover-tint);
+}

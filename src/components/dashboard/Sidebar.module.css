@@ -1,0 +1,256 @@
+/* Sidebar: 266 wide, #F5F6F9, padding 24/20 + 1px strokes (inside, included in layout), gap 20. Sticky, full height. */
+.sidebar {
+  position: sticky;
+  top: 0;
+  flex: none;
+  width: 266px;
+  height: 100dvh;
+  min-height: 640px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 25px 21px;
+  background: var(--sidebar-bg);
+  /* two inside strokes: #F0EEEB, then #000 20% on top */
+  box-shadow:
+    inset 0 0 0 1px rgba(0, 0, 0, 0.2),
+    inset 0 0 0 1px var(--border-subtle);
+  overflow-x: hidden; /* a vertical scrollbar in short windows must not cause a horizontal one */
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+/* Brand: 24 logo (#18171D, r6) + gap 8 + Geist 600 16/24 Text/Primary */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 24px;
+  color: var(--text-primary);
+}
+
+.logo {
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  background: var(--neutral-900);
+}
+
+/* YOUR WEBSITE block: gap 8 */
+.website {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.websiteLabel,
+.groupLabel {
+  padding: 4px 0 6px;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--text-tertiary);
+}
+
+.groupLabel {
+  padding-left: 10px;
+}
+
+/* Website Link Pill: 224×56, white, 1px #E2E0E6, r12; avatar 32 at 12,12; text at 54; caret at 196 */
+.pill {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 224px;
+  height: 56px;
+  padding: 0 12px;
+  background: var(--neutral-0);
+  border-radius: 12px;
+  box-shadow: inset 0 0 0 1px var(--border-default);
+}
+
+.pill:hover {
+  background: var(--hover-light);
+}
+
+/* Avatars: 32 circle #2B2B2B, Manrope 600 12 (+1% tracking) white */
+.avatar {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 1000px;
+  background: var(--accent-charcoal);
+  font-family: var(--font-manrope);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 16px;
+  letter-spacing: 0.12px;
+  color: var(--neutral-0);
+}
+
+/* Manrope 500 13, Text/Primary, 142 wide */
+.pillText {
+  width: 142px;
+  overflow: hidden;
+  text-overflow: ellipsis; /* long usernames (not designed) */
+  white-space: nowrap;
+  font-family: var(--font-manrope);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 18px; /* Figma auto 17.76, box 18 */
+  color: var(--text-primary);
+}
+
+.pill .avatar {
+  position: relative;
+  top: 0.5px; /* baseline match, measured (build rule 3) */
+}
+
+.pillCaret {
+  flex: none;
+}
+
+/* Nav groups (sidebar gap 20); items gap 2 */
+.nav {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+/* Item: 224 wide, padding 9/10, r8, space-between; icon 16 + gap 10 + Geist 400 16/24 Text/Primary */
+.item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 224px;
+  padding: 9px 10px;
+  border-radius: 8px;
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--text-primary);
+}
+
+.itemMain {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  white-space: nowrap;
+}
+
+a.item:hover {
+  background: var(--neutral-50);
+}
+
+/* Active: white with a 1px #E2E0E6 stroke (included in layout → 44 tall) */
+.active,
+a.active:hover {
+  padding: 10px 11px;
+  background: var(--neutral-0);
+  box-shadow: inset 0 0 0 1px var(--border-default);
+}
+
+.inert {
+  cursor: default;
+}
+
+/* Badge: 18×18, r9, #E5484D, Geist 12/16 white */
+.badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 9px;
+  background: var(--red-500);
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--neutral-0);
+}
+
+.spacer {
+  flex: 1;
+  min-height: 0;
+}
+
+/* Account Block: 224×63, white, 1px #E2E0E6, r12, padding 9/10, space-between */
+.account {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 224px;
+  height: 63px;
+  padding: 9px 10px;
+  background: var(--neutral-0);
+  border-radius: 12px;
+  box-shadow: inset 0 0 0 1px var(--border-default);
+}
+
+/* Text frame: 130×41; name Manrope 600 14 (box 24), email Manrope 400 11 Text/Tertiary (box 16, clipped) */
+.accountText {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  width: 130px;
+  overflow: hidden;
+}
+
+.accountName {
+  height: 24px; /* Figma fixed box, text top-aligned */
+  font-family: var(--font-manrope);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 19px; /* Figma auto 19.12 */
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+
+.accountEmail {
+  height: 16px; /* Figma fixed box, text top-aligned */
+  font-family: var(--font-manrope);
+  font-size: 11px;
+  line-height: 15px; /* Figma auto 15.03 */
+  color: var(--text-tertiary);
+  white-space: nowrap;
+}
+
+/* Below ~1024: the sidebar stacks above the content (decision Q4) */
+@media (max-width: 1023px) {
+  .sidebar {
+    position: static;
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    overflow: visible;
+  }
+  .pill,
+  .item,
+  .account {
+    width: 100%;
+  }
+  .spacer {
+    display: none;
+  }
+  .account {
+    gap: 12px;
+  }
+  .accountText {
+    flex: 1;
+    width: auto;
+  }
+}
+
+/* Hover — not designed in Figma (assumption, DESIGN.md §6); colours from tokens.css. */
+.brand:hover {
+  opacity: 0.8;
+}

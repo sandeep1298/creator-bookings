@@ -1,0 +1,411 @@
+/* L10 — 3g Your Website. Figma 1:1909, 1440×1168, white. Font: Inter. */
+.page {
+  min-height: 100dvh;
+  padding: 40px 57px 159px 48px;
+  background: var(--neutral-0);
+  font-family: var(--font-inter);
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+/* Title y40 (36 box), subtitle y80 (18 box), centred on the full frame width */
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0 -57px 0 -48px;
+  text-align: center;
+}
+
+.title {
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 36px; /* Figma auto 36.31, box 36 */
+  color: var(--text-primary);
+}
+
+.subtitle {
+  font-size: 15px;
+  line-height: 18px; /* Figma auto 18.15, box 18 */
+  color: var(--text-secondary);
+}
+
+/* Browser Chrome at y140, 800 wide; right column at x871 (gap 23), panel at y144 */
+.columns {
+  display: flex;
+  align-items: flex-start;
+  gap: 23px;
+  margin-top: 42px;
+}
+
+.previewFit {
+  flex: 0 1 800px;
+  min-width: 0;
+}
+
+.browser {
+  position: relative;
+  width: 800px;
+  height: 763px;
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--neutral-0);
+  box-shadow: 0 8px 24px 0 rgba(0, 0, 0, 0.08);
+  transform-origin: 0 0;
+}
+
+/* Figma draws the frame's 1px #E2E0E6 inside stroke above its content */
+.browser::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 16px;
+  box-shadow: inset 0 0 0 1px var(--border-default);
+  pointer-events: none;
+}
+
+/* Chrome Bar: 44 tall, Surface/Base, padding-left 16, gap 8, centred */
+.chromeBar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 44px;
+  padding-left: 16px;
+  background: var(--surface-base);
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--preview-dot);
+}
+
+/* URL pill: white, pill, padding 5/12, Inter 12 Text/Tertiary */
+.url {
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--neutral-0);
+  font-size: 12px;
+  line-height: 15px; /* Figma auto 14.52, box 15 */
+  color: var(--text-tertiary);
+  white-space: nowrap;
+}
+
+/* Site Content: 800×719, clips */
+.siteContent {
+  position: relative;
+  width: 800px;
+  height: 719px;
+  overflow: hidden;
+  background: var(--neutral-0);
+}
+
+.scrollTrack {
+  position: absolute;
+  left: 791px;
+  top: 0;
+  width: 9px;
+  height: 719px;
+  border-radius: 100px;
+  background: var(--placeholder-fill);
+}
+
+.scrollThumb {
+  position: absolute;
+  left: 792px;
+  top: 5px;
+  width: 7px;
+  height: 51px;
+  border-radius: 100px;
+  background: var(--preview-scroll-thumb);
+}
+
+/* Right column: Customize Panel (y144, 574 tall), features card (y731), gap 13 */
+.side {
+  flex: 0 0 512px;
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  margin-top: 4px;
+}
+
+.panel,
+.features {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 28px;
+  background: var(--neutral-0);
+  border: 1px solid var(--border-default);
+  border-radius: 16px;
+  box-shadow: 0 4px 16px 0 rgba(0, 0, 0, 0.06);
+}
+
+.panel {
+  min-height: 574px; /* Figma fixed height */
+}
+
+.features {
+  min-height: 172px; /* Figma fixed height */
+}
+
+/* Inter 700 20 */
+.panelTitle {
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 24px; /* Figma auto 24.2, box 24 */
+  color: var(--text-primary);
+}
+
+/* Inter 400 13, Text/Secondary */
+.panelDesc {
+  font-size: 13px;
+  line-height: 16px; /* Figma auto 15.73, box 16 */
+  color: var(--text-secondary);
+}
+
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+/* Inter 500 13, Text/Secondary ("Color", "Font") */
+.groupLabel {
+  float: left; /* lets the legend take part in the flex gap */
+  padding: 0;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 16px;
+  color: var(--text-secondary);
+}
+
+/* Swatches: gap 16; each 48 wide column, gap 6 */
+.swatches {
+  display: flex;
+  gap: 16px;
+}
+
+.swatch {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  width: 48px;
+  cursor: pointer;
+}
+
+.swatchRing {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 999px;
+}
+
+.swatchSelected {
+  box-shadow: inset 0 0 0 2px var(--input-error-text);
+}
+
+.swatch:focus-within .swatchRing {
+  outline: 2px solid var(--action-primary);
+  outline-offset: 2px;
+}
+
+.swatchDot {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+}
+
+/* Inter 400 11, Text/Tertiary */
+.swatchLabel {
+  position: relative;
+  top: 0.5px; /* baseline match, measured (build rule 3) */
+  font-size: 11px;
+  line-height: 13px; /* Figma auto 13.31, box 13 */
+  color: var(--text-tertiary);
+  white-space: nowrap;
+}
+
+/* Font list: gap 10; rows padding 10/14 + stroke (included in layout), gap 12, Surface/Base, radius 10 */
+.fonts {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.fontRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  /* stroke is included in Figma's layout: padding 10/14 + 1px stroke (drawn as an inset shadow) */
+  padding: 11px 15px;
+  background: var(--surface-base);
+  box-shadow: inset 0 0 0 1px var(--border-default);
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+/* Selected: 1.5px stroke. Chrome rounds 1.5px CSS borders down to 1px, so use an inset shadow + padding. */
+.fontSelected {
+  padding: 11.5px 15.5px;
+  box-shadow: inset 0 0 0 1.5px var(--input-error-text);
+}
+
+.fontRow:focus-within {
+  outline: 2px solid var(--action-primary);
+  outline-offset: 2px;
+}
+
+/* "Aa": 18px in each font; Figma auto line heights → boxes 23 / 22 / 23 / 22 */
+.aa {
+  width: 22px;
+  font-size: 18px;
+  font-weight: 400;
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+
+.aaGeist {
+  font-family: var(--font-geist);
+  line-height: 23px;
+}
+
+.aaFigtree {
+  font-family: var(--font-figtree), sans-serif;
+  line-height: 22px;
+}
+
+.aaDmSans {
+  position: relative;
+  top: 1px; /* baseline match, measured (build rule 3) */
+  font-family: var(--font-dm-sans), sans-serif;
+  line-height: 23px;
+}
+
+.aaUrbanist {
+  font-family: var(--font-urbanist), sans-serif;
+  line-height: 22px;
+}
+
+/* Inter 400 13, Text/Primary */
+.fontName {
+  font-size: 13px;
+  line-height: 16px;
+  color: var(--text-primary);
+}
+
+/* Features card: rows gap 24; icon 19 + gap 12 + Inter 400 16, Text/Secondary */
+.feature {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 16px;
+  line-height: 19px; /* Figma auto 19.36, box 19 */
+  color: var(--text-secondary);
+}
+
+.feature img {
+  flex: none;
+}
+
+/* Buttons at y945: 278×64 purple (Inter 500 16 white) + gap 17 + 217×64 outline (Inter 400 16) */
+.actions {
+  display: flex;
+  gap: 17px;
+  margin-top: 42px;
+}
+
+.complete,
+.skip {
+  height: 64px;
+  padding: 8px 24px;
+  border-radius: 8px;
+  font-size: 16px;
+  line-height: 19px;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.complete {
+  width: 278px;
+  background: var(--action-primary);
+  font-weight: 500;
+  color: var(--neutral-0);
+}
+
+.skip {
+  width: 217px;
+  background: var(--surface-muted);
+  border: 1px solid var(--border-default);
+  font-weight: 400;
+  color: var(--text-primary);
+}
+
+.completeLabel {
+  display: inline-block;
+  width: 236px;
+  margin: 0 -3px;
+}
+
+.complete:hover {
+  filter: brightness(0.94);
+}
+
+.skip:hover {
+  background: var(--neutral-50);
+}
+
+/* Between designed widths: stack the columns (same order and styles) */
+@media (max-width: 1400px) {
+  .page {
+    padding: 40px 24px 96px;
+  }
+  .header {
+    margin: 0 -24px;
+  }
+  .columns {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .previewFit {
+    flex: none;
+    max-width: 800px;
+    width: 100%;
+    margin: 0 auto;
+  }
+  .side {
+    flex: none;
+    width: 100%;
+    max-width: 512px;
+    margin: 0 auto;
+  }
+  .actions {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 560px) {
+  .page {
+    padding: 32px 16px 64px;
+  }
+  .header {
+    margin: 0 -16px;
+    padding: 0 16px;
+  }
+  .complete,
+  .skip {
+    width: 100%;
+  }
+  .swatches {
+    flex-wrap: wrap;
+  }
+}
